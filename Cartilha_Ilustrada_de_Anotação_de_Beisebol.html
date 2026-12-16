@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>A Gramática do Scorecard no Beisebol — Cartilha Ilustrada</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', serif;
+      --font-body: 'Source Serif 4', serif;
+      --font-label: 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared tokens */
+      --positive: #1f6e43;
+      --warning: #9a6312;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      font-optical-sizing: auto;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      max-width: 22ch;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tabular {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .backward-k {
+      display: inline-block;
+      transform: scaleX(-1);
+      font-family: var(--font-headline);
+      font-weight: 800;
+    }
+
+    .code-inline {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95em;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Masthead */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .masthead-desk {
+      color: var(--primary);
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+
+    /* Key Figures Row (Column hairlines, no boxes) */
+    .columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+    }
+    .columns > * {
+      flex: 1 1 180px;
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .kpi-note {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Navigation bar */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-column);
+      align-items: center;
+    }
+    .toc-nav a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding-block: var(--space-xs);
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-nav a:hover, .toc-nav a:focus-visible {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+
+    /* Editorial 2-col layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Hairline divided two-column prose */
+    .ruled-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+    }
+    .ruled-two-col > .ruled-col {
+      padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
+    }
+    .ruled-two-col > .ruled-col + .ruled-col {
+      border-left: var(--rule-column);
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+    }
+
+    /* Container queries for interactive panels */
+    .panel-container {
+      container-type: inline-size;
+    }
+    @container (max-width: 680px) {
+      .split-layout, .split-equal, .ruled-two-col {
+        grid-template-columns: 1fr;
+      }
+      .ruled-two-col > .ruled-col {
+        padding: var(--space-md) 0;
+      }
+      .ruled-two-col > .ruled-col + .ruled-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+    }
+
+    /* Interactive object panel (Broadsheet: rare filled panel for a form/instrument) */
+    .instrument-panel {
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--outline);
+      border-bottom: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Buttons (Square, crisp, no shadows) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn.is-active, .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-active:hover, .btn--primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn--secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Form Controls */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-input:focus-visible, .field-select:focus-visible {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Field SVG interactive markers */
+    .field-svg-wrap {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-md);
+    }
+    .pos-node {
+      cursor: pointer;
+    }
+    .pos-node circle {
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .pos-node:hover circle, .pos-node:focus-visible circle {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .pos-node.is-selected circle {
+      fill: var(--primary);
+      stroke: var(--on-surface);
+      stroke-width: 2;
+    }
+    .pos-node.is-selected text {
+      fill: var(--on-primary);
+    }
+
+    /* Symbol Specimen Grid */
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .specimen-item {
+      padding: var(--space-md);
+      border-bottom: var(--rule-column);
+      border-right: var(--rule-column);
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      background: var(--background);
+    }
+    .specimen-svg-box {
+      width: 112px;
+      height: 112px;
+      border: 1px solid var(--outline);
+      background: var(--background);
+    }
+    .specimen-code {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .specimen-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+    .specimen-desc {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Anatomy Hotspots */
+    .anatomy-list {
+      display: grid;
+      gap: 0;
+      border-top: var(--rule-ink);
+    }
+    .anatomy-btn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: baseline;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .anatomy-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .anatomy-btn.is-active {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+    }
+    .anatomy-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .anatomy-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .anatomy-detail {
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Broadsheet Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-ink);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .th-num, .td-num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+    .td-code {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Pull quote / Rule callout */
+    .pull-rule {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 48ch;
+    }
+
+    /* Simulator layout */
+    .sim-stage {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-md);
+      border-top: var(--rule-column);
+    }
+    .sim-cell-frame {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      padding: var(--space-sm);
+    }
+    .stat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-top: var(--space-md);
+    }
+    .stat-cell {
+      flex: 1 1 70px;
+      padding: var(--space-sm) var(--space-sm);
+      border-left: var(--rule-column);
+      text-align: center;
+    }
+    .stat-cell:first-child { border-left: 0; }
+    .stat-k {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .stat-v {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.2rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-v.is-credited {
+      color: var(--primary);
+    }
+
+    /* Collapsible details */
+    details.note-drawer {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+    }
+    details.note-drawer summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.note-drawer .drawer-body {
+      padding-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive mobile rules */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      }
+      .columns > :nth-child(1), .columns > :nth-child(2) {
+        border-top: 0;
+      }
+      .split-layout, .split-equal, .ruled-two-col, .sim-stage {
+        grid-template-columns: 1fr;
+      }
+      .specimen-item {
+        border-right: 0;
+        grid-template-columns: 96px minmax(0, 1fr);
+      }
+      .specimen-svg-box {
+        width: 96px;
+        height: 96px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span class="masthead-desk">Manual Ilustrado de Anotação Oficial</span>
+        <span>Sistema Tradicional de Scorecard · Posições 1–9, Diamantes &amp; Códigos</span>
+      </div>
+      <div class="masthead">
+        <h1>A Gramática do Scorecard no Beisebol</h1>
+        <p class="lede">
+          Inventada pelo cronista esportivo Henry Chadwick na década de 1870, a anotação de beisebol transforma três horas de jogo em um registro legível lance a lance. Cada quadrante do scorecard conta a biografia completa de um turno ofensivo: como o rebatedor chegou à base, por quem foi impulsionado, se cruzou o home plate ou onde foi eliminado.
+        </p>
+      </div>
+
+      <div class="columns" aria-label="Resumo estrutural da cartilha">
+        <div>
+          <div class="kpi-label">Posições em Campo</div>
+          <div class="kpi-value tabular">1 a 9</div>
+          <div class="kpi-note">Código numérico universal</div>
+        </div>
+        <div>
+          <div class="kpi-label">Lados do Diamante</div>
+          <div class="kpi-value tabular">4 Bases</div>
+          <div class="kpi-note">Traçado anti-horário contínuo</div>
+        </div>
+        <div>
+          <div class="kpi-label">Saídas por Entrada</div>
+          <div class="kpi-value tabular">① ② ③</div>
+          <div class="kpi-note">Encerradas com barra diagonal /</div>
+        </div>
+        <div>
+          <div class="kpi-label">Símbolos Catalogados</div>
+          <div class="kpi-value tabular">32+</div>
+          <div class="kpi-note">Rebatidas, erros e eventos</div>
+        </div>
+      </div>
+
+      <nav class="toc-nav" aria-label="Seções da cartilha">
+        <a href="#posicoes">1. Posições (1–9)</a>
+        <a href="#anatomia">2. Anatomia da Célula</a>
+        <a href="#rebatidas-bases">3. Rebatidas &amp; Chegadas</a>
+        <a href="#eliminacoes">4. Eliminações</a>
+        <a href="#eventos-especiais">5. Arremessador &amp; Corredores</a>
+        <a href="#simulador">6. Simulador de Célula</a>
+        <a href="#dicionario">7. Tabela Geral</a>
+      </nav>
+    </header>
+
+    <!-- SEÇÃO 1: POSIÇÕES DEFENSIVAS 1 A 9 -->
+    <section id="posicoes" class="section-open panel-container">
+      <div class="section-header">
+        <span class="section-label">Capítulo 01 · Geografia do Campo</span>
+        <h2>Cada defensor tem um número fixo de 1 a 9 — e toda eliminação é uma sequência desses números</h2>
+      </div>
+      <p>
+        Antes de riscar o primeiro diamante, o anotador memoriza o mapa numérico da defesa. Quando uma bola rasteira vai para o interbases e este arremessa para o primeira base, não se escreve nomes no scorecard: anota-se apenas <span class="code-inline">6-3</span>. Clique ou toque em qualquer posição no campo abaixo para inspecionar sua sigla, área de atuação e notações típicas.
+      </p>
+
+      <div class="split-layout">
+        <div class="field-svg-wrap">
+          <svg id="field-diagram" viewBox="0 0 560 430" width="100%" role="img" aria-label="Mapa interativo das 9 posições defensivas do beisebol">
+            <!-- Gramado externo e linha de foul -->
+            <path d="M 280 375 L 40 135 A 340 340 0 0 1 520 135 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Arco interno do campo externo (warning track interno) -->
+            <path d="M 75 170 A 295 295 0 0 1 485 170" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+            <!-- Terra do infield -->
+            <path d="M 280 375 L 155 250 A 155 155 0 0 1 405 250 Z" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+            <!-- Diamante interno de grama -->
+            <polygon points="280,355 362,273 280,191 198,273" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Montinho do arremessador -->
+            <circle cx="280" cy="274" r="14" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+            <rect x="274" y="272" width="12" height="3.5" fill="var(--on-surface)"/>
+            <!-- Bases -->
+            <!-- 2B -->
+            <rect x="273" y="184" width="14" height="14" transform="rotate(45 280 191)" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <!-- 1B -->
+            <rect x="355" y="266" width="14" height="14" transform="rotate(45 362 273)" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <!-- 3B -->
+            <rect x="191" y="266" width="14" height="14" transform="rotate(45 198 273)" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <!-- Home Plate -->
+            <polygon points="280,368 273,361 273,354 287,354 287,361" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+
+            <!-- Rótulos das bases -->
+            <text x="280" y="173" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">2ª BASE</text>
+            <text x="382" y="277" text-anchor="start" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">1ª BASE</text>
+            <text x="178" y="277" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">3ª BASE</text>
+            <text x="280" y="382" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">HOME</text>
+
+            <!-- Linha guia dinâmica da jogada selecionada -->
+            <line id="field-play-line" x1="224" y1="205" x2="386" y2="256" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4" opacity="0.85"/>
+
+            <!-- Posições 1 a 9 clicáveis -->
+            <g class="pos-node" data-pos="1" role="button" tabindex="0" aria-label="Posição 1: Arremessador" onclick="selectPosition('1')" onkeydown="handlePosKey(event, '1')">
+              <circle cx="280" cy="274" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="280" y="280" text-anchor="middle" font-family="Bitter, serif" font-size="15" font-weight="800" fill="var(--on-surface)">1</text>
+            </g>
+            <g class="pos-node" data-pos="2" role="button" tabindex="0" aria-label="Posição 2: Receptor" onclick="selectPosition('2')" onkeydown="handlePosKey(event, '2')">
+              <circle cx="280" cy="404" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="280" y="410" text-anchor="middle" font-family="Bitter, serif" font-size="15" font-weight="800" fill="var(--on-surface)">2</text>
+            </g>
+            <g class="pos-node" data-pos="3" role="button" tabindex="0" aria-label="Posição 3: Primeira Base" onclick="selectPosition('3')" onkeydown="handlePosKey(event, '3')">
+              <circle cx="386" cy="252" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="386" y="258" text-anchor="middle" font-family="Bitter, serif" font-size="15" font-weight="800" fill="var(--on-surface)">3</text>
+            </g>
+            <g class="pos-node" data-pos="4" role="button" tabindex="0" aria-label="Posição 4: Segunda Base" onclick="selectPosition('4')" onkeydown="handlePosKey(event, '4')">
+              <circle cx="336" cy="205" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="336" y="211" text-anchor="middle" font-family="Bitter, serif" font-size="15" font-weight="800" fill="var(--on-surface)">4</text>
+            </g>
+            <g class="pos-node" data-pos="5" role="button" tabindex="0" aria-label="Posição 5: Terceira Base" onclick="selectPosition('5')" onkeydown="handlePosKey(event, '5')">
+              <circle cx="174" cy="252" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="174" y="258" text-anchor="middle" font-family="Bitter, serif" font-size="15" font-weight="800" fill="var(--on-surface)">5</text>
+            </g>
+            <g class="pos-node is-selected" data-pos="6" role="button" tabindex="0" aria-label="Posição 6: Interbases (Shortstop)" onclick="selectPosition('6')" onkeydown="handlePosKey(event, '6')">
+              <circle cx="224" cy="205" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="224" y="211" text-anchor="middle" font-family="Bitter, serif" font-size="15" font-weight="800" fill="var(--on-surface)">6</text>
+            </g>
+            <g class="pos-node" data-pos="7" role="button" tabindex="0" aria-label="Posição 7: Campo Esquerdo" onclick="selectPosition('7')" onkeydown="handlePosKey(event, '7')">
+              <circle cx="132" cy="118" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="132" y="124" text-anchor="middle" font-family="Bitter, serif" font-size="15" font-weight="800" fill="var(--on-surface)">7</text>
+            </g>
+            <g class="pos-node" data-pos="8" role="button" tabindex="0" aria-label="Posição 8: Campo Central" onclick="selectPosition('8')" onkeydown="handlePosKey(event, '8')">
+              <circle cx="280" cy="74" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="280" y="80" text-anchor="middle" font-family="Bitter, serif" font-size="15" font-weight="800" fill="var(--on-surface)">8</text>
+            </g>
+            <g class="pos-node" data-pos="9" role="button" tabindex="0" aria-label="Posição 9: Campo Direito" onclick="selectPosition('9')" onkeydown="handlePosKey(event, '9')">
+              <circle cx="428" cy="118" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text x="428" y="124" text-anchor="middle" font-family="Bitter, serif" font-size="15" font-weight="800" fill="var(--on-surface)">9</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="instrument-panel">
+          <div class="btn-row" role="group" aria-label="Selecionar posição por número">
+            <button type="button" class="btn" data-pos-btn="1" onclick="selectPosition('1')">1 · P</button>
+            <button type="button" class="btn" data-pos-btn="2" onclick="selectPosition('2')">2 · C</button>
+            <button type="button" class="btn" data-pos-btn="3" onclick="selectPosition('3')">3 · 1B</button>
+            <button type="button" class="btn" data-pos-btn="4" onclick="selectPosition('4')">4 · 2B</button>
+            <button type="button" class="btn" data-pos-btn="5" onclick="selectPosition('5')">5 · 3B</button>
+            <button type="button" class="btn is-active" data-pos-btn="6" onclick="selectPosition('6')">6 · SS</button>
+            <button type="button" class="btn" data-pos-btn="7" onclick="selectPosition('7')">7 · LF</button>
+            <button type="button" class="btn" data-pos-btn="8" onclick="selectPosition('8')">8 · CF</button>
+            <button type="button" class="btn" data-pos-btn="9" onclick="selectPosition('9')">9 · RF</button>
+            <button type="button" class="btn" data-pos-btn="DH" onclick="selectPosition('DH')">0 / DH</button>
+          </div>
+
+          <div id="position-detail">
+            <span class="section-label">Posição 6 · Sigla SS</span>
+            <h3 style="margin-top: var(--space-xs);">Interbases (Shortstop)</h3>
+            <p style="margin-top: var(--space-sm);">
+              Atua entre a 2ª e a 3ª base. É o eixo central das jogadas de eliminação no campo interno, responsável por iniciar ou intermediar a maioria das eliminações duplas e cobrir a 2ª base em tentativas de roubo de rebatedores canhotos.
+            </p>
+            <div style="border-top: var(--rule-column); padding-top: var(--space-sm); margin-top: var(--space-sm);">
+              <div class="kpi-label">Exemplos no Scorecard</div>
+              <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+                <span class="code-inline">6-3</span> (rasteira do SS para o 1B) · <span class="code-inline">6-4-3</span> (eliminação dupla) · <span class="code-inline">L6</span> (rebatida em linha pega no ar) · <span class="code-inline">E6</span> (erro defensivo) · <span class="code-inline">CS 2-6</span> (corredor pego roubando a 2ª base).
+              </p>
+            </div>
+          </div>
+
+          <details class="note-drawer">
+            <summary>Nota sobre Rebatedor Designado (DH) e Rover (Softbol)</summary>
+            <div class="drawer-body">
+              Quando a liga adota o Rebatedor Designado (<em>Designated Hitter</em>), ele aparece na coluna de posição da escalação como <span class="code-inline">DH</span>, <span class="code-inline">0</span> ou <span class="code-inline">10</span> — pois não ocupa posição defensiva em campo. No softbol lento ou adaptado, um décimo defensor de campo externo (<em>Rover</em> ou <em>Short Fielder</em>) recebe o número <span class="code-inline">10</span>.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: ANATOMIA DA CÉLULA DO SCORECARD -->
+    <section id="anatomia" class="section-open panel-container">
+      <div class="section-header">
+        <span class="section-label">Capítulo 02 · A Unidade Básica do Jogo</span>
+        <h2>Uma célula representa a “vida inteira” de um turno ofensivo — do primeiro arremesso ao desfecho</h2>
+      </div>
+      <p>
+        No sistema tradicional, cada quadrado da grade cruza um jogador da ordem de rebatida (linha) com uma entrada (coluna). Dentro desse único quadro ficam registrados os arremessos, o motivo da chegada em base, eventuais avanços provocados por companheiros e o desfecho final: corrida marcada, eliminação ou permanência em base (<span class="code-inline">LOB</span>).
+      </p>
+
+      <div class="split-layout">
+        <div class="field-svg-wrap" style="display: grid; gap: var(--space-md); justify-items: center;">
+          <svg id="anatomy-svg" viewBox="0 0 280 280" width="100%" style="max-width: 300px;" role="img" aria-label="Anatomia detalhada de uma célula de scorecard">
+            <!-- Borda externa da célula -->
+            <rect x="10" y="10" width="260" height="260" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+
+            <!-- Região 1: Contagem de Bolas e Strikes (5 quadradinhos) -->
+            <g id="anat-region-1" opacity="1">
+              <text x="20" y="28" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">B</text>
+              <rect x="30" y="19" width="11" height="11" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.2"/>
+              <text x="35.5" y="28" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)">1</text>
+              <rect x="44" y="19" width="11" height="11" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.2"/>
+              <text x="49.5" y="28" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="var(--on-surface)">3</text>
+              <rect x="58" y="19" width="11" height="11" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.2"/>
+
+              <text x="20" y="45" font-family="Source Sans 3, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface-variant)">S</text>
+              <rect x="30" y="36" width="11" height="11" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.2"/>
+              <text x="35.5" y="45" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="9" font-weight="700" fill="var(--primary)">2</text>
+              <rect x="44" y="36" width="11" height="11" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.2"/>
+            </g>
+
+            <!-- Diamante de referência -->
+            <polygon points="140,66 214,140 140,214 66,140" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+            <!-- Região 2: Home -> 1B + Canto inferior direito -->
+            <g id="anat-region-2" opacity="1">
+              <line x1="140" y1="214" x2="214" y2="140" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="square"/>
+              <text x="234" y="232" text-anchor="end" font-family="Bitter, serif" font-size="17" font-weight="800" fill="var(--primary)">1B</text>
+            </g>
+
+            <!-- Região 3: 1B -> 2B + Canto superior direito -->
+            <g id="anat-region-3" opacity="1">
+              <line x1="214" y1="140" x2="140" y2="66" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="square"/>
+              <text x="234" y="46" text-anchor="end" font-family="Bitter, serif" font-size="14" font-weight="700" fill="var(--secondary)">SB</text>
+            </g>
+
+            <!-- Região 4: 2B -> 3B + Canto superior esquerdo -->
+            <g id="anat-region-4" opacity="1">
+              <line x1="140" y1="66" x2="66" y2="140" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="square"/>
+              <text x="48" y="76" text-anchor="start" font-family="Bitter, serif" font-size="14" font-weight="700" fill="var(--tertiary)">#4</text>
+            </g>
+
+            <!-- Região 5: 3B -> Home + Corrida/RBI no canto inferior esquerdo -->
+            <g id="anat-region-5" opacity="1">
+              <line x1="66" y1="140" x2="140" y2="214" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="square"/>
+              <circle cx="140" cy="140" r="10" fill="var(--primary)"/>
+              <text x="24" y="232" text-anchor="start" font-family="Bitter, serif" font-size="13" font-weight="800" fill="var(--on-surface)">RBI #5</text>
+            </g>
+
+            <!-- Região 6: Margens, Fim de Entrada (/), Substituição -->
+            <g id="anat-region-6" opacity="1">
+              <!-- Barra diagonal de fim de entrada no canto inferior direito -->
+              <line x1="234" y1="270" x2="270" y2="234" stroke="var(--primary)" stroke-width="3"/>
+              <!-- Linha vertical de substituição à direita -->
+              <line x1="265" y1="10" x2="265" y2="270" stroke="var(--tertiary)" stroke-width="3"/>
+              <!-- Barra de batting around no canto inferior esquerdo -->
+              <line x1="10" y1="234" x2="46" y2="270" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="3 2"/>
+            </g>
+
+            <!-- Bases nas pontas do diamante -->
+            <rect x="135" y="61" width="10" height="10" transform="rotate(45 140 66)" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="209" y="135" width="10" height="10" transform="rotate(45 214 140)" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="61" y="135" width="10" height="10" transform="rotate(45 66 140)" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="140" cy="214" r="4" fill="var(--on-surface)"/>
+          </svg>
+          <div class="kpi-label" style="text-align: center;">Selecione uma zona à direita para destacar na célula</div>
+        </div>
+
+        <div class="anatomy-list" role="list" aria-label="Zonas da célula do scorecard">
+          <button type="button" class="anatomy-btn is-active" data-anat="all" onclick="highlightAnatomy('all')">
+            <span class="anatomy-num">★</span>
+            <div>
+              <div class="anatomy-name">Visão completa da célula</div>
+              <div class="anatomy-detail">Todas as 6 camadas sobrepostas: contagem, 4 cantos do diamante, desfecho e barras de controle.</div>
+            </div>
+          </button>
+          <button type="button" class="anatomy-btn" data-anat="1" onclick="highlightAnatomy('1')">
+            <span class="anatomy-num">01</span>
+            <div>
+              <div class="anatomy-name">Quadradinhos de Bolas e Strikes</div>
+              <div class="anatomy-detail">5 quadrados ou círculos (3 Bolas + 2 Strikes). Numerar cada quadrado na ordem em que os arremessos ocorreram (1, 2, 3...) preserva a sequência exata da contagem.</div>
+            </div>
+          </button>
+          <button type="button" class="anatomy-btn" data-anat="2" onclick="highlightAnatomy('2')">
+            <span class="anatomy-num">02</span>
+            <div>
+              <div class="anatomy-name">Canto Inferior Direito — Chegada à 1ª Base</div>
+              <div class="anatomy-detail">Traça-se a linha do Home à 1ª base e escreve-se como o rebatedor chegou (<span class="code-inline">1B</span>, <span class="code-inline">BB</span>, <span class="code-inline">HBP</span>, <span class="code-inline">FC</span> ou <span class="code-inline">E6</span>).</div>
+            </div>
+          </button>
+          <button type="button" class="anatomy-btn" data-anat="3" onclick="highlightAnatomy('3')">
+            <span class="anatomy-num">03</span>
+            <div>
+              <div class="anatomy-name">Canto Superior Direito — Avanço à 2ª Base</div>
+              <div class="anatomy-detail">Se o rebatedor bateu uma dupla (<span class="code-inline">2B</span> ou <span class="code-inline">=</span>), marca-se aqui. Se avançou depois, registra-se <span class="code-inline">SB</span> (roubo) ou o número do rebatedor que o moveu.</div>
+            </div>
+          </button>
+          <button type="button" class="anatomy-btn" data-anat="4" onclick="highlightAnatomy('4')">
+            <span class="anatomy-num">04</span>
+            <div>
+              <span class="anatomy-name">Canto Superior Esquerdo — Avanço à 3ª Base</span>
+              <div class="anatomy-detail">Reservado para triplas (<span class="code-inline">3B</span> ou <span class="code-inline">≡</span>) ou para indicar quem avançou o corredor até a 3ª base (ex.: <span class="code-inline">#4</span> = 4º rebatedor da ordem ou camisa 22).</div>
+            </div>
+          </button>
+          <button type="button" class="anatomy-btn" data-anat="5" onclick="highlightAnatomy('5')">
+            <span class="anatomy-num">05</span>
+            <div>
+              <div class="anatomy-name">Canto Inferior Esquerdo &amp; Centro — Corrida e RBI</div>
+              <div class="anatomy-detail">Ao fechar os 4 lados do diamante, preenche-se o diamante inteiro (ou coloca-se um ponto central, reservando o preenchimento total para <span class="code-inline">HR</span>). O crédito da corrida aparece no canto inferior esquerdo.</div>
+            </div>
+          </button>
+          <button type="button" class="anatomy-btn" data-anat="6" onclick="highlightAnatomy('6')">
+            <span class="anatomy-num">06</span>
+            <div>
+              <div class="anatomy-name">Barras de Controle — Fim de Entrada, Trocas &amp; Batting Around</div>
+              <div class="anatomy-detail"><strong>Barra diagonal inferior direita (<span class="code-inline">/</span>)</strong>: fecha a 3ª eliminação e pede uma linha vertical até o rodapé da coluna. <strong>Linha vertical à direita</strong>: substituição de jogador (<span class="code-inline">PH</span>/<span class="code-inline">PR</span>). <strong>Linha horizontal na base da célula adversária</strong>: troca de arremessador. <strong>Barra inferior esquerda</strong>: entrada com mais de 9 rebatedores (<em>batting around</em>), estendendo para a coluna seguinte.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: REBATIDAS E CHEGADAS EM BASE -->
+    <section id="rebatidas-bases" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Capítulo 03 · Avanço Ofensivo</span>
+        <h2>Rebatidas válidas (1B, 2B, 3B, HR) e outras formas de alcançar base (BB, HBP, E, FC)</h2>
+      </div>
+      <p>
+        Nem toda chegada à primeira base tem o mesmo peso estatístico. Enquanto rebatidas válidas alimentam a média de rebatidas (<em>Batting Average</em>), caminhadas e erros seguem regras distintas — e a diferença entre um erro (<span class="code-inline">E</span>) e uma escolha do defensor (<span class="code-inline">FC</span>) exige julgamento oficial do anotador sobre o que seria possível com “esforço normal” da defesa.
+      </p>
+
+      <div id="grid-hits-bases" class="specimen-grid" aria-label="Símbolos de rebatidas e chegadas em base"></div>
+
+      <div style="margin-top: var(--space-md);">
+        <span class="tag">Impacto Estatístico Oficial (Regra 10)</span>
+        <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">Como cada chegada em base altera o Box Score</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Jogada</th>
+                <th class="th-num">Conta PA?</th>
+                <th class="th-num">Conta AB?</th>
+                <th class="th-num">Conta Hit (H)?</th>
+                <th class="th-num">Eleva OBP?</th>
+                <th>Regra Crítica do Anotador</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-code">1B / 2B / 3B / HR</td>
+                <td>Rebatida válida (<em>Base Hit</em>)</td>
+                <td class="td-num">Sim</td>
+                <td class="td-num">Sim</td>
+                <td class="td-num">Sim</td>
+                <td class="td-num">Sim</td>
+                <td>Em dúvida após jogada difícil sem erro, favorece-se o rebatedor. Em rebatida que decide o jogo (<em>walk-off</em>), credita-se apenas até a base correspondente ao avanço da corrida da vitória, exceto HR fora do campo.</td>
+              </tr>
+              <tr>
+                <td class="td-code">BB / IBB</td>
+                <td>Walk / Walk Intencional</td>
+                <td class="td-num">Sim</td>
+                <td class="td-num">Não</td>
+                <td class="td-num">Não</td>
+                <td class="td-num">Sim</td>
+                <td>4 bolas fora da zona. Se as bases estiverem lotadas, o rebatedor recebe 1 <span class="code-inline">RBI</span> forçado.</td>
+              </tr>
+              <tr>
+                <td class="td-code">HBP</td>
+                <td><em>Hit by Pitch</em> (atingido)</td>
+                <td class="td-num">Sim</td>
+                <td class="td-num">Não</td>
+                <td class="td-num">Não</td>
+                <td class="td-num">Sim</td>
+                <td>Não conta como turno oficial ao bastão (<span class="code-inline">AB</span>). Com bases lotadas, gera 1 <span class="code-inline">RBI</span>.</td>
+              </tr>
+              <tr>
+                <td class="td-code">E (E1–E9)</td>
+                <td>Erro defensivo</td>
+                <td class="td-num">Sim</td>
+                <td class="td-num">Sim</td>
+                <td class="td-num">Não</td>
+                <td class="td-num">Não</td>
+                <td>Falha mecânica que impede eliminação com esforço normal ou cede base extra. Nunca se anota <span class="code-inline">E</span> para <span class="code-inline">WP</span> ou <span class="code-inline">PB</span>. Pode combinar com hit (ex.: <span class="code-inline">1B</span> + <span class="code-inline">E4</span>).</td>
+              </tr>
+              <tr>
+                <td class="td-code">FC</td>
+                <td>Escolha do defensor (<em>Fielder’s Choice</em>)</td>
+                <td class="td-num">Sim</td>
+                <td class="td-num">Sim</td>
+                <td class="td-num">Não</td>
+                <td class="td-num">Não</td>
+                <td>Defensor tenta eliminar outro corredor em vez do rebatedor (ex.: <span class="code-inline">FC 6-4</span>). Reduz a média do rebatedor. Também cobre avanço <em>on the throw</em> após hit válido.</td>
+              </tr>
+              <tr>
+                <td class="td-code">CI</td>
+                <td>Interferência do receptor</td>
+                <td class="td-num">Sim</td>
+                <td class="td-num">Não</td>
+                <td class="td-num">Não</td>
+                <td class="td-num">Sim</td>
+                <td>O receptor toca o bastão ou impede o movimento do rebatedor; o rebatedor ganha a 1ª base e o receptor recebe um erro (<span class="code-inline">E2</span>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: ELIMINAÇÕES -->
+    <section id="eliminacoes" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Capítulo 04 · A Defesa no Controle</span>
+        <h2>Eliminações: do Strikeout (K e <span class="backward-k" aria-label="K invertido">K</span>) às bolas aéreas (F, L) e duplas (DP)</h2>
+      </div>
+      <p>
+        Toda eliminação no scorecard cumpre duas tarefas: registrar <strong>como</strong> o jogador foi eliminado e <strong>qual número de eliminação da entrada</strong> aquilo representou — desenhando o número <span class="code-inline">①</span>, <span class="code-inline">②</span> ou <span class="code-inline">③</span> circulado dentro da célula. Quando a eliminação ocorre entre bases (como numa rasteira para <span class="code-inline">6-3</span> ou numa tentativa de roubo), traça-se uma <strong>meia-linha com corte perpendicular</strong> em direção à base onde o corredor foi retirado.
+      </p>
+
+      <div id="grid-outs" class="specimen-grid" aria-label="Símbolos de eliminações"></div>
+
+      <div class="pull-rule" style="margin-top: var(--space-sm);">
+        “Em uma eliminação dupla <span class="code-inline">6-4-3</span>, os dois eventos são ligados: na célula do corredor em 1ª base desenha-se meia-linha até a 2ª base marcada com <span class="code-inline">6-4 ①</span>; na célula do rebatedor anota-se <span class="code-inline">6-4-3 DP ②</span> rumo à 1ª base.”
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: EVENTOS ESPECIAIS DE ARREMESSADORES E CORREDORES -->
+    <section id="eventos-especiais" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Capítulo 05 · Duelos entre Arremesso e Corrida</span>
+        <h2>Eventos especiais de arremessadores, receptores e corredores</h2>
+      </div>
+      <p>
+        Entre um turno ao bastão e outro, muita coisa acontece sem que o rebatedor coloque a bola em jogo. O scorecard registra esses avanços e eliminações diretamente ao longo da linha entre as bases, preservando a responsabilidade estatística de quem arremessa, de quem recebe e de quem corre.
+      </p>
+
+      <div class="ruled-two-col">
+        <div class="ruled-col">
+          <span class="tag">Bateria · Arremessador &amp; Receptor</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">WP, PB, BK e Pickoffs</h3>
+          <p>
+            <strong>Wild Pitch (<span class="code-inline">WP</span>) vs. Passed Ball (<span class="code-inline">PB</span>):</strong> Ambos só são anotados se um corredor avançar pelo menos uma base. No <span class="code-inline">WP</span>, o arremesso quica antes do home ou passa tão alto/longe que o receptor não tinha chance razoável de segurá-lo — a falha é debitada ao arremessador. No <span class="code-inline">PB</span>, o receptor deixa escapar ou cai uma bola que deveria ser apanhada rotineiramente. Nenhum dos dois conta como Erro (<span class="code-inline">E</span>).
+          </p>
+          <p>
+            <strong>Balk (<span class="code-inline">BK</span>):</strong> Movimento irregular do arremessador no montinho com corredores em base. Todos os corredores avançam uma base sem risco; anota-se <span class="code-inline">BK</span> na linha da base alcançada.
+          </p>
+          <p>
+            <strong>Pickoff (<span class="code-inline">PK</span>):</strong> O arremessador (ou receptor) surpreende um corredor afastado da base. Na 1ª base, o clássico é <span class="code-inline">PK 1-3</span> com meia-linha de retorno/avanço interrompida.
+          </p>
+        </div>
+
+        <div class="ruled-col">
+          <span class="tag">Corrida de Bases · Baserunning</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">SB, CS, Indiferença Defensiva e Avanços</h3>
+          <p>
+            <strong>Stolen Base (<span class="code-inline">SB</span>) vs. Indiferença (<span class="code-inline">DI</span>):</strong> Se o corredor avança sem ajuda da rebatida nem erro, marca-se <span class="code-inline">SB</span> junto à base conquistada (opcionalmente com o número do rebatedor da vez). Contudo, se a defesa não faz qualquer tentativa de eliminar o corredor no fim do jogo por estratégia, não há roubo: registra-se <strong>Indiferença Defensiva</strong> (<span class="code-inline">DI</span>), computada estatisticamente como Escolha do Defensor (<span class="code-inline">FC</span>).
+          </p>
+          <p>
+            <strong>Caught Stealing (<span class="code-inline">CS</span>):</strong> Corredor eliminado ao tentar roubar ou após <em>pickoff</em> tentando avançar. Anota-se meia-linha perpendicular rumo à base seguinte com <span class="code-inline">CS 2-6</span> (receptor para interbases) ou <span class="code-inline">CS 2-4</span> (receptor para segunda base).
+          </p>
+          <p>
+            <strong>Avanço por companheiro &amp; Corrida (<span class="code-inline">RBI</span>):</strong> Quando outro rebatedor move o corredor, anota-se o número da posição dele na ordem de rebatida (ou o número da camisa) no canto da base alcançada. Se cruzar o home plate, fecha-se o diamante completo e credita-se o <span class="code-inline">RBI</span> ao batedor responsável (exceto em erro evitável com 2 outs ou eliminação dupla forçada).
+          </p>
+        </div>
+      </div>
+
+      <div id="grid-special" class="specimen-grid" aria-label="Símbolos de eventos especiais"></div>
+    </section>
+
+    <!-- SEÇÃO 6: SIMULADOR INTERATIVO DE CÉLULA DO SCORECARD -->
+    <section id="simulador" class="section-open panel-container">
+      <div class="section-header">
+        <span class="section-label">Capítulo 06 · Prática em Tempo Real</span>
+        <h2>Simulador Interativo de Célula do Scorecard</h2>
+      </div>
+      <p>
+        Teste cenários reais de partida ou monte sua própria jogada abaixo. Observe como os traços no diamante, as posições nos quatro cantos, o corte perpendicular de eliminação e o balanço estatístico (<span class="code-inline">PA</span>, <span class="code-inline">AB</span>, <span class="code-inline">H</span>, <span class="code-inline">R</span>, <span class="code-inline">RBI</span>, <span class="code-inline">LOB</span>) respondem a cada marcação.
+      </p>
+
+      <div class="instrument-panel">
+        <div>
+          <div class="kpi-label" style="margin-bottom: var(--space-xs);">Jogadas Clássicas Prontas (Carregar Exemplo)</div>
+          <div class="btn-row" role="group" aria-label="Exemplos prontos de scorecard">
+            <button type="button" class="btn is-active" data-preset="single_e4" onclick="loadSimPreset('single_e4', this)">1B + Erro (E4)</button>
+            <button type="button" class="btn" data-preset="dp_643" onclick="loadSimPreset('dp_643', this)">Eliminação Dupla 6-4-3</button>
+            <button type="button" class="btn" data-preset="k_looking_end" onclick="loadSimPreset('k_looking_end', this)"><span class="backward-k">K</span> + Fim de Entrada</button>
+            <button type="button" class="btn" data-preset="fc_64" onclick="loadSimPreset('fc_64', this)">Escolha do Defensor FC</button>
+            <button type="button" class="btn" data-preset="sb_wp_run" onclick="loadSimPreset('sb_wp_run', this)">BB + SB + WP + Corrida</button>
+            <button type="button" class="btn" data-preset="hr_solo" onclick="loadSimPreset('hr_solo', this)">Home Run (HR)</button>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <div class="field-group">
+            <label for="sim-balls">Bolas na contagem (0–3)</label>
+            <select id="sim-balls" class="field-select" onchange="updateSimulator()">
+              <option value="0">0 bolas</option>
+              <option value="1">1 bola</option>
+              <option value="2" selected>2 bolas</option>
+              <option value="3">3 bolas</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sim-strikes">Strikes na contagem (0–2)</label>
+            <select id="sim-strikes" class="field-select" onchange="updateSimulator()">
+              <option value="0">0 strikes</option>
+              <option value="1" selected>1 strike</option>
+              <option value="2">2 strikes</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sim-plate">Resultado no Bastão</label>
+            <select id="sim-plate" class="field-select" onchange="updateSimulator()">
+              <option value="1B" selected>1B — Rebatida Simples</option>
+              <option value="2B">2B — Rebatida Dupla</option>
+              <option value="3B">3B — Rebatida Tripla</option>
+              <option value="HR">HR — Home Run</option>
+              <option value="BB">BB — Base por Bolas (Walk)</option>
+              <option value="IBB">IBB — Walk Intencional</option>
+              <option value="HBP">HBP — Hit by Pitch</option>
+              <option value="E">E — Chegada por Erro (E6)</option>
+              <option value="FC">FC — Escolha do Defensor (FC 6-4)</option>
+              <option value="K">K — Strikeout Balançando</option>
+              <option value="KC">K Invertido — Strikeout Olhando</option>
+              <option value="6-3">6-3 — Eliminação Rasteira</option>
+              <option value="F8">F8 — Fly Out (Campo Central)</option>
+              <option value="L5">L5 — Line Out (3ª Base)</option>
+              <option value="DP">6-4-3 DP — Eliminação Dupla</option>
+              <option value="SF">SF 8 — Fly de Sacrifício</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sim-advance">Avanço Posterior nas Bases</label>
+            <select id="sim-advance" class="field-select" onchange="updateSimulator()">
+              <option value="none">Sem avanço adicional</option>
+              <option value="E4" selected>Avança à 2ª por Erro (E4)</option>
+              <option value="SB">Rouba 2ª Base (SB)</option>
+              <option value="SB_WP_RUN">SB (2ª) + WP (3ª) + Corrida (#4)</option>
+              <option value="CS_26">Pego Roubando à 2ª (CS 2-6)</option>
+              <option value="PK_13">Pickoff na 1ª Base (PK 1-3)</option>
+              <option value="RUN_RBI">Avança e Marca Corrida</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sim-out-num">Número da Eliminação</label>
+            <select id="sim-out-num" class="field-select" onchange="updateSimulator()">
+              <option value="0" selected>Nenhuma (seguro / em base)</option>
+              <option value="1">① — 1ª eliminação</option>
+              <option value="2">② — 2ª eliminação</option>
+              <option value="3">③ — 3ª eliminação</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sim-rbi">RBIs Impulsionadas</label>
+            <select id="sim-rbi" class="field-select" onchange="updateSimulator()">
+              <option value="0" selected>0 RBI</option>
+              <option value="1">1 RBI</option>
+              <option value="2">2 RBIs</option>
+              <option value="3">3 RBIs</option>
+              <option value="4">4 RBIs (Grand Slam)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sim-end-inning">Fim de Entrada (/)</label>
+            <select id="sim-end-inning" class="field-select" onchange="updateSimulator()">
+              <option value="no" selected>Não</option>
+              <option value="yes">Sim — Fechar entrada (/)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sim-run-style">Estilo de Corrida</label>
+            <select id="sim-run-style" class="field-select" onchange="updateSimulator()">
+              <option value="fill" selected>Preencher diamante inteiro</option>
+              <option value="dot">Ponto central (preencher só HR)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sim-stage">
+          <div>
+            <div class="sim-cell-frame" id="sim-svg-container"></div>
+            <div class="kpi-label" style="text-align: center; margin-top: var(--space-xs);">Célula resultante no Scorecard</div>
+          </div>
+          <div>
+            <span class="tag">Leitura Oficial da Jogada</span>
+            <h3 id="sim-readout-title" style="margin-top: var(--space-xs);">Rebatida Simples + Erro do Segunda Base (1B + E4)</h3>
+            <p id="sim-readout-desc" style="margin-top: var(--space-sm);">
+              O rebatedor alcançou a 1ª base com rebatida válida (1B no canto inferior direito) e avançou à 2ª base na mesma jogada por erro de recepção ou arremesso do segunda base (E4 no canto superior direito). Conta como rebatida simples, não como dupla.
+            </p>
+            <div class="stat-strip" aria-label="Crédito estatístico desta célula">
+              <div class="stat-cell"><div class="stat-k">PA</div><div class="stat-v" id="st-pa">1</div></div>
+              <div class="stat-cell"><div class="stat-k">AB</div><div class="stat-v" id="st-ab">1</div></div>
+              <div class="stat-cell"><div class="stat-k">H</div><div class="stat-v is-credited" id="st-h">1</div></div>
+              <div class="stat-cell"><div class="stat-k">R</div><div class="stat-v" id="st-r">0</div></div>
+              <div class="stat-cell"><div class="stat-k">RBI</div><div class="stat-v" id="st-rbi">0</div></div>
+              <div class="stat-cell"><div class="stat-k">BB</div><div class="stat-v" id="st-bb">0</div></div>
+              <div class="stat-cell"><div class="stat-k">SO</div><div class="stat-v" id="st-so">0</div></div>
+              <div class="stat-cell"><div class="stat-k">LOB</div><div class="stat-v" id="st-lob">1</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7: DICIONÁRIO COMPLETO FILTRÁVEL -->
+    <section id="dicionario" class="section-open">
+      <div class="section-header">
+        <span class="section-label">Capítulo 07 · Índice de Consulta Rápida</span>
+        <h2>Dicionário completo de abreviações e códigos de scorekeeping</h2>
+      </div>
+      <p>
+        Pesquise por código (ex.: <span class="code-inline">WP</span>, <span class="code-inline">FC</span>, <span class="code-inline">6-3</span>) ou filtre por categoria para consultar rapidamente qualquer marcação oficial ou tradicional.
+      </p>
+
+      <div class="control-grid">
+        <div class="field-group">
+          <label for="dict-search">Buscar código ou descrição</label>
+          <input id="dict-search" type="search" class="field-input" placeholder="Ex.: DP, Wild Pitch, erro, sacrifício..." oninput="filterGlossary()">
+        </div>
+        <div class="field-group">
+          <label for="dict-cat">Filtrar por categoria</label>
+          <select id="dict-cat" class="field-select" onchange="filterGlossary()">
+            <option value="all">Todas as categorias</option>
+            <option value="rebatida">Rebatidas (1B, 2B, 3B, HR)</option>
+            <option value="base">Chegadas em Base (BB, HBP, E, FC, CI)</option>
+            <option value="eliminacao">Eliminações (K, F, L, 6-3, DP, SAC)</option>
+            <option value="bateria">Arremessador &amp; Receptor (WP, PB, BK, PK)</option>
+            <option value="corredor">Corredores &amp; Scorecard (SB, CS, DI, LOB, PH)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nome (EN / PT)</th>
+              <th>Categoria</th>
+              <th>Onde marcar &amp; Regra oficial</th>
+              <th class="th-num">Conta AB?</th>
+            </tr>
+          </thead>
+          <tbody id="glossary-tbody"></tbody>
+        </table>
+      </div>
+      <p id="glossary-empty" style="display: none; color: var(--on-surface-variant);">
+        Nenhum código encontrado para esse filtro. Limpe o campo de busca ou selecione “Todas as categorias”.
+      </p>
+    </section>
+
+    <!-- RODAPÉ / FONTES -->
+    <footer class="colophon">
+      <div class="label-voice" style="color: var(--on-surface);">Fontes e Referências Metodológicas</div>
+      <div>
+        Esta cartilha consolida as convenções tradicionais de anotação manual e as regras oficiais de estatística descritas em <em>Baseball Scorekeeping 101</em>, na documentação enciclopédica da Wikipédia sobre <em>Baseball scorekeeping</em>, <em>Fielder’s choice</em> e <em>Erro (beisebol)</em>, e nas <em>Official Baseball Statistics Rules (NCAA Rule 10)</em>.
+      </div>
+      <div>
+        Nota de estilo: sistemas alternativos baseados em texto puro (como o <em>Project Scoresheet</em>, criado na década de 1980 para entrada computacional sem desenho de diamantes) substituem os traços visuais por códigos sequenciais divididos em antes, durante e depois da jogada (ex.: <span class="code-inline">CS2(26)</span>, <span class="code-inline">53</span>, <span class="code-inline">2-H</span>).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Dados das posições 1 a 9 + DH
+    const POSITIONS_DATA = {
+      '1': {
+        label: `Posição 1 · Sigla P`,
+        title: `Arremessador (Pitcher)`,
+        desc: `Ocupa o montinho no centro do campo interno. Inicia cada jogada com o arremesso e atua como defensor adicional em toques curtos (bunts), bolas rasteiras pelo meio e cobertura da 1ª base.`,
+        examples: `1-3 (rasteira do P para o 1B) · PK 1-3 (pickoff na 1ª base) · E1 (erro de arremesso ou recepção) · WP (wild pitch) · BK (balk).`,
+        line: { x1: 280, y1: 274, x2: 386, y2: 252 }
+      },
+      '2': {
+        label: `Posição 2 · Sigla C`,
+        title: `Receptor (Catcher)`,
+        desc: `Posiciona-se atrás do home plate. Recebe o crédito de eliminação (putout) em todos os strikeouts segurados limpos e comanda as jogadas contra roubos de base e toques curtos.`,
+        examples: `CS 2-6 (pego roubando a 2ª base) · CS 2-4 · K 2-3 (3º strike não segurado, arremessado à 1ª base) · PB (passed ball) · CI / E2 (interferência).`,
+        line: { x1: 280, y1: 404, x2: 224, y2: 205 }
+      },
+      '3': {
+        label: `Posição 3 · Sigla 1B`,
+        title: `Primeira Base (First Baseman)`,
+        desc: `Defende o lado direito do infield junto à 1ª base. É o destinatário final da maioria das assistências em bolas rasteiras (<span class="code-inline">-3</span>) e eliminações duplas.`,
+        examples: `3U (eliminação sem assistência pisando na 1ª base) · 6-3 / 4-3 / 5-3 · E3 (erro ao deixar cair o arremesso) · F3ƒ (fly em território foul).`,
+        line: { x1: 386, y1: 252, x2: 362, y2: 273 }
+      },
+      '4': {
+        label: `Posição 4 · Sigla 2B`,
+        title: `Segunda Base (Second Baseman)`,
+        desc: `Cobre a metade direita entre a 1ª e a 2ª base. Atua como pivô em eliminações duplas iniciadas pelo interbases ou terceira base e cobre a 2ª base contra roubos de rebatedores destros.`,
+        examples: `4-3 (rasteira para a 1ª base) · 6-4-3 DP (pivô de eliminação dupla) · P4 (pop out) · E4 (erro no infield).`,
+        line: { x1: 336, y1: 205, x2: 386, y2: 252 }
+      },
+      '5': {
+        label: `Posição 5 · Sigla 3B`,
+        title: `Terceira Base (Third Baseman)`,
+        desc: `Defende a chamada “esquina quente” (<em>hot corner</em>) próxima à linha de foul esquerda. Realiza arremessos longos em diagonal através do diamante até a 1ª base.`,
+        examples: `5-3 (rasteira do 3B para o 1B) · 5-4-3 DP (eliminação dupla ao redor da base) · L5 (rebatida forte em linha) · E5 (erro de arremesso longo).`,
+        line: { x1: 174, y1: 252, x2: 386, y2: 252 }
+      },
+      '6': {
+        label: `Posição 6 · Sigla SS`,
+        title: `Interbases (Shortstop)`,
+        desc: `Atua entre a 2ª e a 3ª base. É o eixo central das jogadas de eliminação no campo interno, responsável por iniciar ou intermediar a maioria das eliminações duplas e cobrir a 2ª base em tentativas de roubo.`,
+        examples: `6-3 (rasteira do SS para o 1B) · 6-4-3 (eliminação dupla) · L6 (rebatida em linha pega no ar) · E6 (erro defensivo) · CS 2-6 (corredor pego roubando a 2ª base).`,
+        line: { x1: 224, y1: 205, x2: 386, y2: 252 }
+      },
+      '7': {
+        label: `Posição 7 · Sigla LF`,
+        title: `Campo Esquerdo (Left Fielder)`,
+        desc: `Defende o setor esquerdo do campo externo. Registra principalmente eliminações aéreas (<span class="code-inline">F7</span>) e rebatidas de sacrifício (<span class="code-inline">SF 7</span>), além de assistências para a 2ª base ou home plate.`,
+        examples: `F7 (fly out no campo esquerdo) · L7 (line out) · E7 (bola caída ou erro de contenção) · 7-2 (assistência eliminando corredor no home plate).`,
+        line: { x1: 132, y1: 118, x2: 280, y2: 355 }
+      },
+      '8': {
+        label: `Posição 8 · Sigla CF`,
+        title: `Campo Central (Center Fielder)`,
+        desc: `Cobre a maior faixa de gramado no centro do campo externo, coordenando a prioridade sobre os companheiros das pontas em bolas altas entre as zonas.`,
+        examples: `F8 (fly out no campo central) · SF 8 (fly de sacrifício impulsionando corrida) · 8-4-2 (corte até o home plate) · E8.`,
+        line: { x1: 280, y1: 74, x2: 280, y2: 191 }
+      },
+      '9': {
+        label: `Posição 9 · Sigla RF`,
+        title: `Campo Direito (Right Fielder)`,
+        desc: `Defende o setor direito do campo externo. Por estar mais distante da 3ª base, exige o braço mais potente entre os jardineiros para impedir avanços da 1ª à 3ª base.`,
+        examples: `F9 (fly out no campo direito) · F9ƒ (fly out em território foul) · 9-5 (eliminação de corredor na 3ª base) · E9.`,
+        line: { x1: 428, y1: 118, x2: 198, y2: 273 }
+      },
+      'DH': {
+        label: `Posição Especial · 0, 10 ou DH`,
+        title: `Rebatedor Designado (Designated Hitter)`,
+        desc: `Jogador escalado para rebater no lugar do arremessador (ou de outro defensor em ligas específicas), sem atuar na defesa. Anota-se na escalação como <span class="code-inline">DH</span>, <span class="code-inline">0</span> ou <span class="code-inline">10</span>.`,
+        examples: `Não gera códigos defensivos (como 10-3). Caso entre posteriormente para jogar na defesa, o time perde o DH e o novo posicionamento passa a valer.`,
+        line: { x1: 280, y1: 355, x2: 280, y2: 355 }
+      }
+    };
+
+    function selectPosition(posKey) {
+      const data = POSITIONS_DATA[posKey];
+      if (!data) return;
+
+      document.querySelectorAll('.pos-node').forEach(function (node) {
+        if (node.getAttribute('data-pos') === posKey) {
+          node.classList.add('is-selected');
+        } else {
+          node.classList.remove('is-selected');
+        }
+      });
+
+      document.querySelectorAll('[data-pos-btn]').forEach(function (btn) {
+        if (btn.getAttribute('data-pos-btn') === posKey) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const line = document.getElementById('field-play-line');
+      if (line) {
+        line.setAttribute('x1', data.line.x1);
+        line.setAttribute('y1', data.line.y1);
+        line.setAttribute('x2', data.line.x2);
+        line.setAttribute('y2', data.line.y2);
+        line.setAttribute('opacity', posKey === 'DH' ? '0' : '0.85');
+      }
+
+      const detail = document.getElementById('position-detail');
+      if (detail) {
+        detail.innerHTML = `
+          <span class="section-label">${data.label}</span>
+          <h3 style="margin-top: var(--space-xs);">${data.title}</h3>
+          <p style="margin-top: var(--space-sm);">${data.desc}</p>
+          <div style="border-top: var(--rule-column); padding-top: var(--space-sm); margin-top: var(--space-sm);">
+            <div class="kpi-label">Exemplos no Scorecard</div>
+            <p style="margin-top: var(--space-xs); font-size: 0.95rem;">${data.examples}</p>
+          </div>
+        `;
+      }
+    }
+
+    function handlePosKey(evt, posKey) {
+      if (evt.key === 'Enter' || evt.key === ' ') {
+        evt.preventDefault();
+        selectPosition(posKey);
+      }
+    }
+
+    // Capítulo 2: Anatomia interativa da célula
+    function highlightAnatomy(regionId) {
+      document.querySelectorAll('.anatomy-btn').forEach(function (btn) {
+        if (btn.getAttribute('data-anat') === regionId) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      for (let i = 1; i <= 6; i++) {
+        const g = document.getElementById('anat-region-' + i);
+        if (!g) continue;
+        if (regionId === 'all' || regionId === String(i)) {
+          g.setAttribute('opacity', '1');
+        } else {
+          g.setAttribute('opacity', '0.16');
+        }
+      }
+    }
+
+    // Renderizador SVG determinístico de células de scorecard (140x140 viewBox)
+    function renderScorecardCellSVG(cfg) {
+      const bases = cfg.bases || 0; // 0..4 completas
+      const halfOutBase = cfg.halfOutBase || 0; // 1..4 (meia linha + corte perpendicular)
+      const outNum = cfg.outNum || 0; // 1..3
+      const runScored = Boolean(cfg.runScored);
+      const runDotOnly = Boolean(cfg.runDotOnly);
+      const endInning = Boolean(cfg.endInning);
+      const subRight = Boolean(cfg.subRight);
+      const balls = cfg.balls || 0;
+      const strikes = cfg.strikes || 0;
+      const showCount = cfg.showCount !== false;
+
+      // Coordenadas do diamante em 140x140
+      const H = { x: 70, y: 112 };
+      const B1 = { x: 112, y: 70 };
+      const B2 = { x: 70, y: 28 };
+      const B3 = { x: 28, y: 70 };
+      const segs = [
+        { from: H, to: B1 },
+        { from: B1, to: B2 },
+        { from: B2, to: B3 },
+        { from: B3, to: H }
+      ];
+
+      let svgParts = [];
+      svgParts.push(`<svg viewBox="0 0 140 140" width="100%" height="100%" role="img" aria-label="${cfg.aria || 'Célula de scorecard'}">`);
+      svgParts.push(`<rect x="1" y="1" width="138" height="138" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>`);
+
+      // Preenchimento total do diamante quando há corrida (ou apenas se não for modo ponto)
+      if (runScored && !runDotOnly) {
+        svgParts.push(`<polygon points="70,28 112,70 70,112 28,70" fill="var(--primary-container)" stroke="none"/>`);
+      }
+
+      // Contorno tracejado base do diamante
+      svgParts.push(`<polygon points="70,28 112,70 70,112 28,70" fill="none" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="3 2"/>`);
+
+      // Quadradinhos de contagem (3 bolas + 2 strikes)
+      if (showCount) {
+        let pitchOrder = 1;
+        for (let b = 0; b < 3; b++) {
+          const bx = 7 + b * 10;
+          const active = b < balls;
+          svgParts.push(`<rect x="${bx}" y="7" width="8" height="8" fill="${active ? 'var(--surface-container-high)' : 'var(--background)'}" stroke="var(--outline)" stroke-width="0.9"/>`);
+          if (active) {
+            svgParts.push(`<text x="${bx + 4}" y="13.5" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="6.5" font-weight="700" fill="var(--on-surface)">${pitchOrder++}</text>`);
+          }
+        }
+        for (let s = 0; s < 2; s++) {
+          const sx = 7 + s * 10;
+          const active = s < strikes;
+          svgParts.push(`<rect x="${sx}" y="18" width="8" height="8" fill="${active ? 'var(--primary-container)' : 'var(--background)'}" stroke="var(--outline)" stroke-width="0.9"/>`);
+          if (active) {
+            svgParts.push(`<text x="${sx + 4}" y="24.5" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="6.5" font-weight="700" fill="var(--primary)">${pitchOrder++}</text>`);
+          }
+        }
+      }
+
+      // Lados completos do diamante alcançados
+      for (let i = 0; i < Math.min(bases, 4); i++) {
+        const s = segs[i];
+        svgParts.push(`<line x1="${s.from.x}" y1="${s.from.y}" x2="${s.to.x}" y2="${s.to.y}" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="square"/>`);
+      }
+
+      // Meia-linha + traço perpendicular onde o corredor/rebatedor foi eliminado
+      if (halfOutBase >= 1 && halfOutBase <= 4) {
+        const s = segs[halfOutBase - 1];
+        const mx = (s.from.x + s.to.x) / 2;
+        const my = (s.from.y + s.to.y) / 2;
+        const dx = s.to.x - s.from.x;
+        const dy = s.to.y - s.from.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const px = (-dy / len) * 7;
+        const py = (dx / len) * 7;
+        svgParts.push(`<line x1="${s.from.x}" y1="${s.from.y}" x2="${mx}" y2="${my}" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="square"/>`);
+        svgParts.push(`<line x1="${mx - px}" y1="${my - py}" x2="${mx + px}" y2="${my + py}" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="square"/>`);
+      }
+
+      // Ponto central caso corrida use estilo dot
+      if (runScored && runDotOnly) {
+        svgParts.push(`<circle cx="70" cy="70" r="6" fill="var(--primary)"/>`);
+      }
+
+      // Bases nos vértices
+      svgParts.push(`<rect x="67" y="25" width="6" height="6" transform="rotate(45 70 28)" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1"/>`);
+      svgParts.push(`<rect x="109" y="67" width="6" height="6" transform="rotate(45 112 70)" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1"/>`);
+      svgParts.push(`<rect x="25" y="67" width="6" height="6" transform="rotate(45 28 70)" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1"/>`);
+
+      // Texto central (ex: K, F8, 6-3, 6-4-3)
+      if (cfg.centerBackwardK) {
+        svgParts.push(`<g transform="translate(70, 79) scale(-1, 1)"><text x="0" y="0" text-anchor="middle" font-family="Bitter, serif" font-size="28" font-weight="800" fill="var(--primary)">K</text></g>`);
+        if (cfg.centerSub) {
+          svgParts.push(`<text x="70" y="97" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface-variant)">${cfg.centerSub}</text>`);
+        }
+      } else if (cfg.centerText) {
+        const fs = cfg.centerText.length > 4 ? 15 : (cfg.centerText.length > 2 ? 19 : 25);
+        svgParts.push(`<text x="70" y="${70 + fs * 0.35}" text-anchor="middle" font-family="Bitter, serif" font-size="${fs}" font-weight="800" fill="${cfg.centerColor || 'var(--on-surface)'}">${cfg.centerText}</text>`);
+      }
+
+      // Cantos
+      if (cfg.br) {
+        svgParts.push(`<text x="131" y="126" text-anchor="end" font-family="Bitter, serif" font-size="13" font-weight="800" fill="${cfg.brColor || 'var(--primary)'}">${cfg.br}</text>`);
+      }
+      if (cfg.tr) {
+        svgParts.push(`<text x="131" y="23" text-anchor="end" font-family="Bitter, serif" font-size="12" font-weight="700" fill="${cfg.trColor || 'var(--secondary)'}">${cfg.tr}</text>`);
+      }
+      if (cfg.tl) {
+        svgParts.push(`<text x="9" y="42" text-anchor="start" font-family="Bitter, serif" font-size="12" font-weight="700" fill="${cfg.tlColor || 'var(--tertiary)'}">${cfg.tl}</text>`);
+      }
+      if (cfg.bl) {
+        svgParts.push(`<text x="9" y="126" text-anchor="start" font-family="Bitter, serif" font-size="12" font-weight="800" fill="${cfg.blColor || 'var(--on-surface)'}">${cfg.bl}</text>`);
+      }
+
+      // Rótulo ao longo da base (ex: CS, PK, WP, PB, SB)
+      if (cfg.pathNote) {
+        svgParts.push(`<text x="${cfg.pathNote.x}" y="${cfg.pathNote.y}" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="10.5" font-weight="700" fill="var(--primary)">${cfg.pathNote.text}</text>`);
+      }
+
+      // Número da eliminação circulado (① ② ③)
+      if (outNum >= 1 && outNum <= 3) {
+        const ox = cfg.outPos ? cfg.outPos.x : 117;
+        const oy = cfg.outPos ? cfg.outPos.y : 22;
+        svgParts.push(`<circle cx="${ox}" cy="${oy}" r="10.5" fill="var(--background)" stroke="var(--primary)" stroke-width="1.6"/>`);
+        svgParts.push(`<text x="${ox}" y="${oy + 4}" text-anchor="middle" font-family="Bitter, serif" font-size="12" font-weight="800" fill="var(--primary)">${outNum}</text>`);
+      }
+
+      // Fim de entrada (barra diagonal no canto inferior direito)
+      if (endInning) {
+        svgParts.push(`<line x1="115" y1="139" x2="139" y2="115" stroke="var(--primary)" stroke-width="3"/>`);
+      }
+
+      // Barra vertical de substituição à direita
+      if (subRight) {
+        svgParts.push(`<line x1="136" y1="2" x2="136" y2="138" stroke="var(--tertiary)" stroke-width="3"/>`);
+      }
+
+      svgParts.push(`</svg>`);
+      return svgParts.join('');
+    }
+
+    // Popula as grades de espécimes (Capítulos 3, 4 e 5)
+    function renderSpecimens() {
+      const hitsAndBases = [
+        {
+          code: `1B (ou –)`,
+          title: `Rebatida Simples`,
+          desc: `Traça-se o caminho do Home até a 1ª base e anota-se 1B no canto inferior direito.`,
+          cfg: { bases: 1, br: `1B`, balls: 1, strikes: 1, aria: `Rebatida simples 1B` }
+        },
+        {
+          code: `2B (ou =)`,
+          title: `Rebatida Dupla`,
+          desc: `Traçam-se dois lados (Home → 1ª → 2ª). O código sobe para o canto superior direito, provando que não houve avanço posterior.`,
+          cfg: { bases: 2, tr: `2B`, trColor: `var(--primary)`, balls: 0, strikes: 1, aria: `Rebatida dupla 2B` }
+        },
+        {
+          code: `3B (ou ≡)`,
+          title: `Rebatida Tripla`,
+          desc: `Traçam-se três lados até a 3ª base, anotando 3B no canto superior esquerdo.`,
+          cfg: { bases: 3, tl: `3B`, tlColor: `var(--primary)`, balls: 2, strikes: 0, aria: `Rebatida tripla 3B` }
+        },
+        {
+          code: `HR`,
+          title: `Home Run`,
+          desc: `Os quatro lados são fechados e o diamante é preenchido. Credita-se no canto inferior esquerdo os RBIs gerados.`,
+          cfg: { bases: 4, runScored: true, bl: `HR`, blColor: `var(--primary)`, br: `1 RBI`, brColor: `var(--on-surface)`, balls: 1, strikes: 2, aria: `Home Run HR` }
+        },
+        {
+          code: `BB / IBB`,
+          title: `Walk (Base por Bolas)`,
+          desc: `Quatro bolas fora da zona (ou IBB se intencional). Traça-se até a 1ª base e circula-se/escreve-se BB no canto inferior direito.`,
+          cfg: { bases: 1, br: `BB`, brColor: `var(--secondary)`, balls: 3, strikes: 1, aria: `Walk BB` }
+        },
+        {
+          code: `HBP`,
+          title: `Hit by Pitch`,
+          desc: `O rebatedor é atingido pelo arremesso e avança gratuitamente à 1ª base. Não conta como turno oficial ao bastão (AB).`,
+          cfg: { bases: 1, br: `HBP`, brColor: `var(--secondary)`, balls: 1, strikes: 2, aria: `Atingido por arremesso HBP` }
+        },
+        {
+          code: `E (ex.: E5)`,
+          title: `Erro Defensivo`,
+          desc: `Falha mecânica do defensor (ex.: E5 no 3ª base). Se o erro ocorre em base extra após um hit (1B + E4), anota-se cada etapa no respectivo canto.`,
+          cfg: { bases: 2, br: `1B`, tr: `E4`, trColor: `var(--error)`, balls: 1, strikes: 0, aria: `Simples mais erro 1B + E4` }
+        },
+        {
+          code: `FC`,
+          title: `Escolha do Defensor`,
+          desc: `A defesa escolhe tentar eliminar outro corredor em vez do rebatedor (ex.: FC 6-4). Conta como AB, mas não como Hit.`,
+          cfg: { bases: 1, br: `FC 6-4`, brColor: `var(--tertiary)`, balls: 0, strikes: 1, aria: `Escolha do defensor FC 6-4` }
+        }
+      ];
+
+      const outs = [
+        {
+          code: `K / KS`,
+          title: `Strikeout Balançando`,
+          desc: `Três strikes com o rebatedor balançando o bastão no terceiro strike. Marca-se K (ou KS) no centro e o número da eliminação circulado.`,
+          cfg: { centerText: `K`, centerColor: `var(--primary)`, outNum: 1, balls: 1, strikes: 2, aria: `Strikeout balançando K` }
+        },
+        {
+          code: `<span class="backward-k">K</span> / KC`,
+          title: `Strikeout Olhando`,
+          desc: `Terceiro strike cantado pelo árbitro sem o rebatedor balançar. Usa-se tradicionalmente o K invertido (espelhado) ou KC.`,
+          cfg: { centerBackwardK: true, centerSub: `ou KC`, outNum: 2, balls: 2, strikes: 2, aria: `Strikeout olhando K invertido` }
+        },
+        {
+          code: `6-3`,
+          title: `Rasteira com Assistência`,
+          desc: `Bola no chão ao interbases (6) que arremessa ao primeira base (3). Desenha-se meia-linha perpendicular rumo à 1ª base + out circulado.`,
+          cfg: { halfOutBase: 1, br: `6-3`, brColor: `var(--primary)`, outNum: 1, balls: 0, strikes: 1, aria: `Eliminação rasteira 6-3` }
+        },
+        {
+          code: `F8 / F9ƒ`,
+          title: `Fly Out (Bola Alta)`,
+          desc: `Eliminação aérea pega pelo defensor (ex.: F8 no campo central). Um “ƒ” minúsculo (F9ƒ) indica bola alta pega em território foul.`,
+          cfg: { centerText: `F8`, outNum: 2, balls: 1, strikes: 0, aria: `Fly out F8` }
+        },
+        {
+          code: `L5 / P4`,
+          title: `Line Out &amp; Pop Out`,
+          desc: `L5 indica rebatida forte em linha reta pega no ar pelo 3ª base; P4 indica bola alta curta (pop up) pega pelo 2ª base.`,
+          cfg: { centerText: `L5`, outNum: 1, balls: 2, strikes: 1, aria: `Line out L5` }
+        },
+        {
+          code: `6-4-3 DP`,
+          title: `Eliminação Dupla (DP)`,
+          desc: `Duas eliminações na mesma jogada. Anota-se a sequência completa 6-4-3 DP na célula do rebatedor e ① na do corredor forçado na 2ª base.`,
+          cfg: { halfOutBase: 1, br: `6-4-3 DP`, brColor: `var(--primary)`, outNum: 2, balls: 1, strikes: 1, aria: `Eliminação dupla 6-4-3 DP` }
+        },
+        {
+          code: `SAC / SF`,
+          title: `Sacrifício (Bunt / Fly)`,
+          desc: `SAC (toque curto que avança corredor) e SF (fly que impulsiona corrida da 3ª base). Nenhum dos dois conta como AB.`,
+          cfg: { halfOutBase: 1, br: `SF 8`, brColor: `var(--tertiary)`, bl: `1 RBI`, outNum: 1, balls: 0, strikes: 0, aria: `Fly de sacrifício SF 8` }
+        },
+        {
+          code: `K 2-3`,
+          title: `3º Strike Não Segurado`,
+          desc: `Se o receptor deixa a bola escapar no 3º strike com a 1ª base livre (ou 2 outs), precisa arremessar à 1ª base para completar a eliminação.`,
+          cfg: { halfOutBase: 1, br: `K 2-3`, brColor: `var(--primary)`, outNum: 3, endInning: true, balls: 1, strikes: 2, aria: `Terceiro strike não segurado K 2-3` }
+        }
+      ];
+
+      const specials = [
+        {
+          code: `SB`,
+          title: `Base Roubada`,
+          desc: `Corredor avança sem auxílio da rebatida. Traça-se o segmento até a base seguinte com SB (e o nº do rebatedor ao bastão).`,
+          cfg: { bases: 2, br: `1B`, tr: `SB #3`, trColor: `var(--secondary)`, balls: 1, strikes: 0, aria: `Base roubada SB` }
+        },
+        {
+          code: `CS 2-6`,
+          title: `Pego Roubando`,
+          desc: `Receptor (2) arremessa ao interbases (6) para eliminar o corredor entre a 1ª e a 2ª base. Meia-linha perpendicular na 2ª base.`,
+          cfg: { bases: 1, halfOutBase: 2, br: `BB`, pathNote: { x: 105, y: 40, text: `CS 2-6` }, outNum: 2, outPos: { x: 117, y: 20 }, balls: 3, strikes: 1, aria: `Pego roubando CS 2-6` }
+        },
+        {
+          code: `WP`,
+          title: `Wild Pitch`,
+          desc: `Arremesso descontrolado permite ao corredor avançar. Marca-se WP junto à linha da base alcançada (responsabilidade do arremessador).`,
+          cfg: { bases: 2, br: `1B`, tr: `WP`, trColor: `var(--primary)`, balls: 2, strikes: 1, aria: `Wild Pitch WP` }
+        },
+        {
+          code: `PB`,
+          title: `Passed Ball`,
+          desc: `Bola defensável perdida pelo receptor que permite avanço de corredor. Anota-se PB na base conquistada (não é erro E2).`,
+          cfg: { bases: 3, br: `2B`, tl: `PB`, tlColor: `var(--primary)`, balls: 1, strikes: 2, aria: `Passed Ball PB` }
+        },
+        {
+          code: `PK 1-3`,
+          title: `Pickoff (Surpresa na Base)`,
+          desc: `Arremessador (1) lança para o primeira base (3) que elimina o corredor fora da almofada. Registra-se PK 1-3 com corte na linha.`,
+          cfg: { bases: 1, halfOutBase: 2, br: `1B`, pathNote: { x: 102, y: 40, text: `PK 1-3` }, outNum: 1, outPos: { x: 117, y: 20 }, balls: 0, strikes: 1, aria: `Pickoff 1-3` }
+        },
+        {
+          code: `BK`,
+          title: `Balk (Falta no Montinho)`,
+          desc: `Movimento ilegal do arremessador que premia todos os corredores com uma base extra sem risco.`,
+          cfg: { bases: 2, br: `BB`, tr: `BK`, trColor: `var(--tertiary)`, balls: 3, strikes: 0, aria: `Balk BK` }
+        }
+      ];
+
+      function buildHTML(list) {
+        return list.map(function (item) {
+          return `
+            <div class="specimen-item">
+              <div class="specimen-svg-box">${renderScorecardCellSVG(item.cfg)}</div>
+              <div>
+                <div class="specimen-code">${item.code}</div>
+                <div class="specimen-title">${item.title}</div>
+                <div class="specimen-desc">${item.desc}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const gHits = document.getElementById('grid-hits-bases');
+      if (gHits) gHits.innerHTML = buildHTML(hitsAndBases);
+
+      const gOuts = document.getElementById('grid-outs');
+      if (gOuts) gOuts.innerHTML = buildHTML(outs);
+
+      const gSpec = document.getElementById('grid-special');
+      if (gSpec) gSpec.innerHTML = buildHTML(specials);
+    }
+
+    // Capítulo 6: Simulador Interativo
+    const SIM_PRESETS = {
+      single_e4: { balls: '2', strikes: '1', plate: '1B', advance: 'E4', outNum: '0', rbi: '0', endInning: 'no' },
+      dp_643: { balls: '1', strikes: '1', plate: 'DP', advance: 'none', outNum: '2', rbi: '0', endInning: 'no' },
+      k_looking_end: { balls: '2', strikes: '2', plate: 'KC', advance: 'none', outNum: '3', endInning: 'yes' },
+      fc_64: { balls: '0', strikes: '1', plate: 'FC', advance: 'none', outNum: '0', rbi: '0', endInning: 'no' },
+      sb_wp_run: { balls: '3', strikes: '1', plate: 'BB', advance: 'SB_WP_RUN', outNum: '0', rbi: '0', endInning: 'no' },
+      hr_solo: { balls: '1', strikes: '2', plate: 'HR', advance: 'none', outNum: '0', rbi: '1', endInning: 'no' }
+    };
+
+    function loadSimPreset(key, btnEl) {
+      const p = SIM_PRESETS[key];
+      if (!p) return;
+
+      document.querySelectorAll('[data-preset]').forEach(function (b) {
+        b.classList.remove('is-active');
+      });
+      if (btnEl) btnEl.classList.add('is-active');
+
+      const setVal = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal('sim-balls', p.balls);
+      setVal('sim-strikes', p.strikes);
+      setVal('sim-plate', p.plate);
+      setVal('sim-advance', p.advance);
+      setVal('sim-out-num', p.outNum);
+      setVal('sim-rbi', p.rbi);
+      setVal('sim-end-inning', p.endInning);
+
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const getVal = function (id, fallback) {
+        const el = document.getElementById(id);
+        return el ? el.value : fallback;
+      };
+
+      const balls = parseInt(getVal('sim-balls', '0'), 10);
+      const strikes = parseInt(getVal('sim-strikes', '0'), 10);
+      const plate = getVal('sim-plate', '1B');
+      const advance = getVal('sim-advance', 'none');
+      const outNum = parseInt(getVal('sim-out-num', '0'), 10);
+      const rbi = parseInt(getVal('sim-rbi', '0'), 10);
+      const endInning = getVal('sim-end-inning', 'no') === 'yes';
+      const runDotOnly = getVal('sim-run-style', 'fill') === 'dot';
+
+      const cfg = {
+        balls: balls,
+        strikes: strikes,
+        outNum: outNum,
+        endInning: endInning,
+        runDotOnly: runDotOnly,
+        bases: 0
+      };
+
+      let stats = { pa: 1, ab: 1, h: 0, r: 0, rbi: rbi, bb: 0, so: 0, lob: 0 };
+      let title = ``;
+      let desc = ``;
+
+      const isPlateOut = ['K', 'KC', '6-3', 'F8', 'L5', 'DP', 'SF'].includes(plate);
+
+      if (plate === '1B') {
+        cfg.bases = 1; cfg.br = `1B`; stats.h = 1;
+        title = `Rebatida Simples (1B)`;
+        desc = `O rebatedor alcançou a 1ª base com rebatida válida (1B no canto inferior direito).`;
+      } else if (plate === '2B') {
+        cfg.bases = 2; cfg.tr = `2B`; cfg.trColor = `var(--primary)`; stats.h = 1;
+        title = `Rebatida Dupla (2B)`;
+        desc = `Dois lados do diamante traçados desde o Home. A marcação 2B fica no canto superior direito.`;
+      } else if (plate === '3B') {
+        cfg.bases = 3; cfg.tl = `3B`; cfg.tlColor = `var(--primary)`; stats.h = 1;
+        title = `Rebatida Tripla (3B)`;
+        desc = `Três lados traçados até a 3ª base, com 3B anotado no canto superior esquerdo.`;
+      } else if (plate === 'HR') {
+        cfg.bases = 4; cfg.runScored = true; cfg.runDotOnly = false; cfg.bl = `HR`; cfg.blColor = `var(--primary)`;
+        stats.h = 1; stats.r = 1;
+        if (stats.rbi === 0) stats.rbi = 1;
+        title = `Home Run (HR)`;
+        desc = `Todos os quatro lados são traçados e o diamante é preenchido por completo, computando rebatida, corrida marcada e ao menos 1 RBI.`;
+      } else if (plate === 'BB' || plate === 'IBB') {
+        cfg.bases = 1; cfg.br = plate; cfg.brColor = `var(--secondary)`;
+        stats.ab = 0; stats.bb = 1;
+        title = plate === 'IBB' ? `Walk Intencional (IBB)` : `Base por Bolas (BB)`;
+        desc = `Chegada à 1ª base por quatro bolas fora da zona. Conta como Aparição ao Bastão (PA) e Walk (BB), mas não consome um Turno Oficial (AB).`;
+      } else if (plate === 'HBP') {
+        cfg.bases = 1; cfg.br = `HBP`; cfg.brColor = `var(--secondary)`;
+        stats.ab = 0;
+        title = `Atingido por Arremesso (HBP)`;
+        desc = `O rebatedor ganha a 1ª base após ser atingido pelo arremesso. Não conta como turno oficial (AB).`;
+      } else if (plate === 'E') {
+        cfg.bases = 1; cfg.br = `E6`; cfg.brColor = `var(--error)`;
+        title = `Chegada por Erro Defensivo (E6)`;
+        desc = `A defesa falhou em uma jogada rotineira de esforço normal. O rebatedor vai à 1ª base, mas é debitado um At Bat sem Hit (reduz sua média).`;
+      } else if (plate === 'FC') {
+        cfg.bases = 1; cfg.br = `FC 6-4`; cfg.brColor = `var(--tertiary)`;
+        title = `Escolha do Defensor (FC 6-4)`;
+        desc = `O interbases optou por forçar o corredor que ia para a 2ª base em vez de arremessar à 1ª base. O rebatedor fica em base, mas não recebe Hit.`;
+      } else if (plate === 'K') {
+        cfg.centerText = `K`; cfg.centerColor = `var(--primary)`;
+        stats.so = 1; if (cfg.outNum === 0) cfg.outNum = 1;
+        title = `Strikeout Balançando (K)`;
+        desc = `Terceiro strike com swing completo. Anota-se K no centro do diamante e o número da eliminação circulado.`;
+      } else if (plate === 'KC') {
+        cfg.centerBackwardK = true; cfg.centerSub = `olhando`;
+        stats.so = 1; if (cfg.outNum === 0) cfg.outNum = 2;
+        title = `Strikeout Olhando (K Invertido / KC)`;
+        desc = `Terceiro strike cantado pelo árbitro sem o rebatedor balançar o bastão. Tradicionalmente representado por um K invertido ou KC.`;
+      } else if (plate === '6-3') {
+        cfg.halfOutBase = 1; cfg.br = `6-3`; cfg.brColor = `var(--primary)`;
+        if (cfg.outNum === 0) cfg.outNum = 1;
+        title = `Eliminação Rasteira (6-3)`;
+        desc = `O interbases (6) apanhou a bola rasteira e lançou ao primeira base (3). Desenha-se meia-linha perpendicular rumo à 1ª base.`;
+      } else if (plate === 'F8') {
+        cfg.centerText = `F8`;
+        if (cfg.outNum === 0) cfg.outNum = 1;
+        title = `Fly Out no Campo Central (F8)`;
+        desc = `Bola alta apanhada no ar pelo defensor central (posição 8).`;
+      } else if (plate === 'L5') {
+        cfg.centerText = `L5`;
+        if (cfg.outNum === 0) cfg.outNum = 1;
+        title = `Line Out na Terceira Base (L5)`;
+        desc = `Rebatida forte em linha reta apanhada no ar pelo terceira base (posição 5).`;
+      } else if (plate === 'DP') {
+        cfg.halfOutBase = 1; cfg.br = `6-4-3 DP`; cfg.brColor = `var(--primary)`;
+        if (cfg.outNum === 0) cfg.outNum = 2;
+        title = `Eliminação Dupla (6-4-3 DP)`;
+        desc = `Duas eliminações contínuas na mesma jogada: interbases (6) ao segunda base (4) e deste ao primeira base (3).`;
+      } else if (plate === 'SF') {
+        cfg.halfOutBase = 1; cfg.centerText = `SF 8`;
+        stats.ab = 0; if (stats.rbi === 0) stats.rbi = 1;
+        if (cfg.outNum === 0) cfg.outNum = 1;
+        title = `Fly de Sacrifício (SF 8)`;
+        desc = `Com menos de 2 outs, a bola alta permite ao corredor da 3ª base anotar corrida. Não conta como AB e credita 1 RBI.`;
+      }
+
+      // Aplica avanços posteriores se o jogador chegou em base
+      if (!isPlateOut && plate !== 'HR') {
+        if (advance === 'E4' && cfg.bases < 2) {
+          cfg.bases = 2;
+          cfg.tr = `E4`; cfg.trColor = `var(--error)`;
+          title += ` + Erro (E4)`;
+          desc += ` Na sequência, avançou à 2ª base por erro do segunda base (E4 no canto superior direito), permanecendo creditado apenas como simples (1B) se a chegada inicial foi por rebatida.`;
+        } else if (advance === 'SB' && cfg.bases < 2) {
+          cfg.bases = 2;
+          cfg.tr = `SB`; cfg.trColor = `var(--secondary)`;
+          title += ` + Roubo (SB)`;
+          desc += ` Em seguida, roubou a 2ª base (SB marcado no canto superior direito).`;
+        } else if (advance === 'SB_WP_RUN') {
+          cfg.bases = 4; cfg.runScored = true;
+          cfg.tr = `SB`; cfg.tl = `WP`; cfg.bl = `#4`;
+          stats.r = 1;
+          title += ` + SB + WP + Corrida`;
+          desc += ` Roubou a 2ª base (SB), avançou à 3ª por Wild Pitch (WP) e cruzou o home plate impulsionado pelo 4º rebatedor (#4).`;
+        } else if (advance === 'CS_26' && cfg.bases === 1) {
+          cfg.halfOutBase = 2;
+          cfg.pathNote = { x: 105, y: 40, text: `CS 2-6` };
+          if (cfg.outNum === 0) cfg.outNum = 2;
+          title += ` + Pego Roubando (CS 2-6)`;
+          desc += ` Tentou roubar a 2ª base e foi eliminado pelo receptor (2) para o interbases (6), indicado pela meia-linha perpendicular.`;
+        } else if (advance === 'PK_13' && cfg.bases === 1) {
+          cfg.halfOutBase = 2;
+          cfg.pathNote = { x: 103, y: 40, text: `PK 1-3` };
+          if (cfg.outNum === 0) cfg.outNum = 1;
+          title += ` + Pickoff (PK 1-3)`;
+          desc += ` Foi surpreendido fora da 1ª base em jogada do arremessador (1) para o primeira base (3).`;
+        } else if (advance === 'RUN_RBI') {
+          cfg.bases = 4; cfg.runScored = true;
+          cfg.bl = `#4`;
+          stats.r = 1;
+          title += ` + Corrida Marcada`;
+          desc += ` Avançou todas as bases até cruzar o home plate, fechando o diamante completo (ou ponto central).`;
+        }
+      }
+
+      if (stats.rbi > 0 && !cfg.bl) {
+        cfg.bl = `${stats.rbi} RBI`;
+      } else if (stats.rbi > 0 && cfg.bl === 'HR') {
+        cfg.br = `${stats.rbi} RBI`;
+        cfg.brColor = `var(--on-surface)`;
+      }
+
+      // Calcula LOB se chegou em base e não marcou nem foi eliminado nas bases
+      const outOnBase = !isPlateOut && (advance === 'CS_26' || advance === 'PK_13');
+      if (!isPlateOut && stats.r === 0 && !outOnBase) {
+        stats.lob = 1;
+      }
+
+      if (endInning) {
+        desc += ` A barra diagonal (/) no canto inferior direito sinaliza a 3ª eliminação e o encerramento da entrada.`;
+      }
+
+      const svgTarget = document.getElementById('sim-svg-container');
+      if (svgTarget) svgTarget.innerHTML = renderScorecardCellSVG(cfg);
+
+      const titleEl = document.getElementById('sim-readout-title');
+      if (titleEl) titleEl.textContent = title;
+
+      const descEl = document.getElementById('sim-readout-desc');
+      if (descEl) descEl.textContent = desc;
+
+      const setStat = function (id, val) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = String(val);
+        if (val > 0) {
+          el.classList.add('is-credited');
+        } else {
+          el.classList.remove('is-credited');
+        }
+      };
+      setStat('st-pa', stats.pa);
+      setStat('st-ab', stats.ab);
+      setStat('st-h', stats.h);
+      setStat('st-r', stats.r);
+      setStat('st-rbi', stats.rbi);
+      setStat('st-bb', stats.bb);
+      setStat('st-so', stats.so);
+      setStat('st-lob', stats.lob);
+    }
+
+    // Capítulo 7: Dicionário completo de códigos
+    const GLOSSARY_ITEMS = [
+      { code: `1B (ou –)`, name: `Single / Rebatida Simples`, cat: `rebatida`, catLabel: `Rebatida`, rule: `Traço do Home até a 1ª base; código no canto inferior direito.`, ab: `Sim` },
+      { code: `2B (ou =)`, name: `Double / Rebatida Dupla`, cat: `rebatida`, catLabel: `Rebatida`, rule: `Traços até a 2ª base; código no canto superior direito.`, ab: `Sim` },
+      { code: `3B (ou ≡)`, name: `Triple / Rebatida Tripla`, cat: `rebatida`, catLabel: `Rebatida`, rule: `Traços até a 3ª base; código no canto superior esquerdo.`, ab: `Sim` },
+      { code: `HR`, name: `Home Run`, cat: `rebatida`, catLabel: `Rebatida`, rule: `Todos os 4 lados fechados e diamante preenchido; RBIs no canto inferior esquerdo.`, ab: `Sim` },
+      { code: `BB / W`, name: `Base on Balls / Walk`, cat: `base`, catLabel: `Chegada em Base`, rule: `Traço até a 1ª base; BB no canto inferior direito. Gera 1 RBI se bases lotadas.`, ab: `Não` },
+      { code: `IBB`, name: `Intentional Walk / Walk Intencional`, cat: `base`, catLabel: `Chegada em Base`, rule: `Concessão proposital da 1ª base ao rebatedor.`, ab: `Não` },
+      { code: `HBP`, name: `Hit by Pitch / Atingido por Arremesso`, cat: `base`, catLabel: `Chegada em Base`, rule: `Rebatedor atingido avança à 1ª base; gera RBI com bases lotadas.`, ab: `Não` },
+      { code: `E (E1–E9)`, name: `Error / Erro Defensivo`, cat: `base`, catLabel: `Chegada em Base`, rule: `Anotado no trecho em que o defensor falhou com esforço normal (ex.: E5 ou 1B + E4).`, ab: `Sim` },
+      { code: `FC`, name: `Fielder’s Choice / Escolha do Defensor`, cat: `base`, catLabel: `Chegada em Base`, rule: `Defesa tenta eliminar outro corredor em vez do rebatedor (ex.: FC 6-4) ou avanço on the throw.`, ab: `Sim` },
+      { code: `CI`, name: `Catcher’s Interference`, cat: `base`, catLabel: `Chegada em Base`, rule: `Receptor interfere no bastão; rebatedor vai à 1ª base e anota-se E2.`, ab: `Não` },
+      { code: `K / KS`, name: `Strikeout Swinging`, cat: `eliminacao`, catLabel: `Eliminação`, rule: `Terceiro strike balançando o bastão; K no centro + nº da eliminação circulado.`, ab: `Sim` },
+      { code: `<span class="backward-k">K</span> / KC`, name: `Strikeout Looking / Cantado`, cat: `eliminacao`, catLabel: `Eliminação`, rule: `Terceiro strike cantado sem swing; K invertido (espelhado) ou KC.`, ab: `Sim` },
+      { code: `6-3 / 4-3 / 3U`, name: `Groundout / Rasteira`, cat: `eliminacao`, catLabel: `Eliminação`, rule: `Posições separadas por hífen (quem tocou primeiro → quem recebeu) + meia-linha perpendicular. U = sem assistência.`, ab: `Sim` },
+      { code: `F (ex.: F8, F9ƒ)`, name: `Fly Out / Bola Alta`, cat: `eliminacao`, catLabel: `Eliminação`, rule: `Eliminação aérea pega pelo defensor; “ƒ” indica bola em território foul.`, ab: `Sim` },
+      { code: `L / P`, name: `Line Out / Pop Out`, cat: `eliminacao`, catLabel: `Eliminação`, rule: `L = rebatida forte em linha (ex.: L5); P = bola alta curta no infield (ex.: P4).`, ab: `Sim` },
+      { code: `DP / TP`, name: `Double Play / Triple Play`, cat: `eliminacao`, catLabel: `Eliminação`, rule: `Duas ou três eliminações contínuas sem erro intermediário (ex.: 6-4-3, 4-6-3, 5-4-3).`, ab: `Sim` },
+      { code: `SAC / SH`, name: `Sacrifice Bunt / Toque de Sacrifício`, cat: `eliminacao`, catLabel: `Eliminação`, rule: `Toque curto com menos de 2 outs que avança corredor sem que ninguém seja eliminado ao tentar avançar.`, ab: `Não` },
+      { code: `SF`, name: `Sacrifice Fly / Fly de Sacrifício`, cat: `eliminacao`, catLabel: `Eliminação`, rule: `Bola alta (fair ou foul) com menos de 2 outs que permite corrida da 3ª base. Credita 1 RBI.`, ab: `Não` },
+      { code: `WP`, name: `Wild Pitch / Arremesso Descontrolado`, cat: `bateria`, catLabel: `Arremessador & Receptor`, rule: `Anotado na linha da base quando o arremesso impossível ao receptor permite avanço de corredor.`, ab: `—` },
+      { code: `PB`, name: `Passed Ball / Bola Passada`, cat: `bateria`, catLabel: `Arremessador & Receptor`, rule: `Anotado na linha da base quando o receptor deixa escapar arremesso defensável e corredor avança.`, ab: `—` },
+      { code: `BK`, name: `Balk / Falta do Arremessador`, cat: `bateria`, catLabel: `Arremessador & Receptor`, rule: `Movimento irregular no montinho; todos os corredores avançam uma base sem risco.`, ab: `—` },
+      { code: `PK (ex.: 1-3)`, name: `Pickoff / Eliminação na Base`, cat: `bateria`, catLabel: `Arremessador & Receptor`, rule: `Corredor surpreendido fora da base por arremesso do P ou C; meia-linha de corte.`, ab: `—` },
+      { code: `SB`, name: `Stolen Base / Base Roubada`, cat: `corredor`, catLabel: `Corredores & Scorecard`, rule: `Avanço sem ajuda de rebatida, erro, WP ou PB. Anotado na base conquistada (ex.: SB #7).`, ab: `—` },
+      { code: `CS (ex.: 2-6)`, name: `Caught Stealing / Pego Roubando`, cat: `corredor`, catLabel: `Corredores & Scorecard`, rule: `Corredor eliminado ao tentar roubar ou após pickoff tentando avançar; meia-linha na base seguinte.`, ab: `—` },
+      { code: `DI`, name: `Defensive Indifference`, cat: `corredor`, catLabel: `Corredores & Scorecard`, rule: `Avanço não contestado pela defesa; não conta como SB e é creditado como FC.`, ab: `—` },
+      { code: `LOB`, name: `Left on Base / Deixado em Base`, cat: `corredor`, catLabel: `Corredores & Scorecard`, rule: `Corredores ainda em base quando ocorre a 3ª eliminação da entrada (soma registrada no rodapé da coluna).`, ab: `—` },
+      { code: `RBI`, name: `Run Batted In / Corrida Impulsionada`, cat: `corredor`, catLabel: `Corredores & Scorecard`, rule: `Crédito ao rebatedor que impulsionou o companheiro (ou a si mesmo no HR) até o home plate.`, ab: `—` },
+      { code: `PH / PR`, name: `Pinch Hitter / Pinch Runner`, cat: `corredor`, catLabel: `Corredores & Scorecard`, rule: `Substitutos ao bastão ou nas bases; traça-se linha vertical após o último turno do jogador substituído.`, ab: `—` },
+      { code: `/ (Slash)`, name: `End of Inning / Fim de Entrada`, cat: `corredor`, catLabel: `Corredores & Scorecard`, rule: `Barra diagonal no canto inferior direito da 3ª eliminação + linha vertical fechando a coluna.`, ab: `—` }
+    ];
+
+    function filterGlossary() {
+      const searchEl = document.getElementById('dict-search');
+      const catEl = document.getElementById('dict-cat');
+      const tbody = document.getElementById('glossary-tbody');
+      const emptyEl = document.getElementById('glossary-empty');
+      if (!tbody) return;
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const cat = catEl ? catEl.value : 'all';
+
+      const filtered = GLOSSARY_ITEMS.filter(function (item) {
+        const matchCat = cat === 'all' || item.cat === cat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const plainCode = item.code.replace(/<[^>]+>/g, '');
+        const haystack = (plainCode + ' ' + item.name + ' ' + item.rule + ' ' + item.catLabel).toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        if (emptyEl) emptyEl.style.display = 'block';
+        return;
+      }
+      if (emptyEl) emptyEl.style.display = 'none';
+
+      tbody.innerHTML = filtered.map(function (item) {
+        return `
+          <tr>
+            <td class="td-code">${item.code}</td>
+            <td><strong>${item.name}</strong></td>
+            <td><span class="tag">${item.catLabel}</span></td>
+            <td>${item.rule}</td>
+            <td class="td-num">${item.ab}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', function () {
+      selectPosition('6');
+      renderSpecimens();
+      updateSimulator();
+      filterGlossary();
+    });
+  </script>
+</body>
+</html>
